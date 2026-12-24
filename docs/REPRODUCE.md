@@ -1,38 +1,46 @@
-# Run it, data and checks
+# Run it, data and licences
 
 [Back to the story](../README.md)
 
-## Run it
+## Where things are
 
-Python 3.12, Windows. From the root of the repository:
+| Folder | What is inside |
+|---|---|
+| [`notebooks/`](../notebooks) | Start here: the main results, redrawn with short code |
+| [`scripts/`](../scripts) | The analysis, numbered in the order it runs. `common.py` holds what they share, and `checks/` tests the July index and the new one |
+| [`results/`](../results) | Summary figures and tables. `deeper/` has parts A to F of the [plan](METHODS.md), `maps/` has the maps as images, and `v1_as_first_written/` keeps the result before the rule that was changed |
+| [`figures/story/`](../figures/story) | The figures of the README, with the code that draws them in `source/` |
+| [`docs/`](.) | The method and this page |
+
+## Explore the results
+
+This needs no other data. Python 3.12, Windows. From the root of the repository:
 
 ```
 python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.lock.txt
-.venv\Scripts\python scripts\priority_index.py <folder with the processed layers>
-.venv\Scripts\python scripts\figures.py
+.venv\Scripts\python -m pip install -r requirements.lock.txt -r requirements-notebook.txt
+.venv\Scripts\python -m jupyterlab notebooks
 ```
 
-The processed layers are not included. They come from the public sources below.
+You can also [read the notebook on GitHub](../notebooks/01_explore_the_results.ipynb), with its charts.
 
-### Robustness, distance and zoom analyses
+## Run the analysis
 
-Run these after `priority_index.py`. The plan, written before the results, is in [METHODS_INDEX.md](../METHODS_INDEX.md).
+`<layers>` is the folder with the processed layers. They are not included, and come from the public sources below.
+
+| Order | Command | What it does |
+|---|---|---|
+| 1 | `.venv\Scripts\python scripts\01_priority_index.py <layers>` | Need, opportunity, priority and the first sensitivity test |
+| 2 | `.venv\Scripts\python scripts\02_robustness_and_distance.py <layers>` | The 1,024 maps and parts A to E. Takes several minutes |
+| 3 | `.venv\Scripts\python scripts\03_export_maps.py` | The maps in `results/maps/` |
+| 4 | `.venv\Scripts\python scripts\04_crop_climate.py` | Species model only: crops the CHELSA climate files |
+| 5 | `.venv\Scripts\python scripts\05_species_model_check.py <layers> <species records>` | Species model only: tests it in areas it has not seen |
+
+To draw the README figures again, you also need Node.js and Chrome:
 
 ```
-.venv\Scripts\python scripts\deeper_analysis.py <folder with the processed layers>
-.venv\Scripts\python scripts\export_maps.py
-```
-
-The first script draws the 1,024 maps and takes several minutes. Tables go to `results/deeper/`, maps to `results/deeper/png/`.
-
-### Story figures
-
-The sources are in `figures/story/source/`, with the exported maps in `d/`. Colouring the maps again needs only Python. Drawing the figures also needs Node.js and Chrome.
-
-```
+.venv\Scripts\python figures\story\source\maps.py
 cd figures\story\source
-..\..\..\.venv\Scripts\python maps.py
 npm i playwright-core
 node shot.mjs
 ```
@@ -56,7 +64,11 @@ Records of threatened species and the training table are not published here, bec
 
 Municipality names in the zoom figure come from the boundaries of the Instituto Geográfico Nacional (CC BY 4.0), through [es-atlas](https://github.com/martgnz/es-atlas).
 
-The figures use the [Inter](https://github.com/rsms/inter) typeface, under the [SIL Open Font License 1.1](../figures/story/source/OFL.txt).
+## Licences
+
+- **Code:** [MIT](../LICENSE). You can use and change it if you keep the copyright notice.
+- **Data and maps:** not covered by the MIT licence. Each source in the table keeps its own terms. The maps use roads and the boundary from OpenStreetMap, © OpenStreetMap contributors, under the [ODbL](https://www.openstreetmap.org/copyright), so credit them if you reuse the maps.
+- **Typeface:** the figures use [Inter](https://github.com/rsms/inter), under the [SIL Open Font License 1.1](../figures/story/source/OFL.txt).
 
 ## Checking the July version
 

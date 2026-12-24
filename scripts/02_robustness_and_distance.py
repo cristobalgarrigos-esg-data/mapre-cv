@@ -1,6 +1,6 @@
-"""Robustness, distance and location of priority land. Plan: METHODS_INDEX.md, "Deeper analysis".
+"""Robustness, distance and location of priority land. Plan: docs/METHODS.md, "Deeper analysis".
 
-Usage: python deeper_analysis.py <Analisis folder with the processed layers>
+Usage: python scripts/02_robustness_and_distance.py <folder with the processed layers>
 Writes small tables to results/deeper/ and the cell-by-cell robustness map to results/deeper/robustness.tif
 """
 import json
@@ -16,7 +16,7 @@ import rasterio
 from scipy.ndimage import distance_transform_edt, uniform_filter
 from scipy.stats import qmc, rankdata
 
-from priority_index import BUILT, NAMES, NATURAL, WATER, distance_to_patches, ranks, read
+from common import BUILT, NAMES, NATURAL, WATER, distance_to_patches, ranks, read
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "results/deeper"
@@ -27,7 +27,7 @@ FACTORS = ["degradation weight", "high-need share", "distance", "patch size"]
 
 
 def load(base):
-    """Same inputs and masks as priority_index.main."""
+    """Same inputs and masks as 01_priority_index.py."""
     ind, rec, rep = base / "02_indicadores", base / "01_datos_procesados/recortados", base / "01_datos_procesados/reproyectados"
     wc, prof = read(rec / "worldcover_25830_100m.tif")
     i1, _ = read(ind / "degradacion/I1_degradacion.tif")
@@ -210,7 +210,7 @@ def main(base_dir):
     now = cls == 5
     report["E"] = dict(no_climate_km2=km2(gap), july_top_km2=km2(july), july_top_pct_of_gap=float(100 * july[gap].mean()), july_top_pct_elsewhere=float(100 * july[four & ~gap].mean()),
                        now_priority_pct_of_gap=float(100 * now[gap].mean()), now_priority_pct_elsewhere=float(100 * now[four & ~gap].mean()), in_both_km2=km2(now & july), july_pct_inside_natura=float(100 * n2k[july].mean()), now_pct_inside_natura=float(100 * n2k[now].mean()))
-    np.savez_compressed(ROOT / "logs/export_layers.npz", july=july, gap=gap)
+    np.savez_compressed(OUT / "export_layers.npz", july=july, gap=gap)
     (OUT / "deeper.json").write_text(json.dumps(report, indent=1))
     print(json.dumps(report, indent=1)); print(pd.read_csv(OUT / "A_sobol.csv").to_string(index=False)); print(pd.DataFrame(zones).to_string(index=False))
 

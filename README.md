@@ -91,8 +91,10 @@ With 22 usable records, it was excellent in some areas and worse than chance in 
 
 ## Look inside
 
-- [Method, and every decision changed after seeing a result](METHODS_INDEX.md)
+- [Method, and every decision changed after seeing a result](docs/METHODS.md)
+- [Explore the results in a notebook](notebooks/01_explore_the_results.ipynb)
 - [Run it yourself, data sources and licences](docs/REPRODUCE.md)
+- [Licence: MIT for the code](LICENSE)
 
 Built with Python: rasterio, GeoPandas, SciPy and scikit-learn.
 

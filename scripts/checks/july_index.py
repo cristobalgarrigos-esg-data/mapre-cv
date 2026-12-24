@@ -1,15 +1,13 @@
 """Checks on the July 2026 MAPRE index, from its saved rasters (read only).
-Needs numpy, scipy, Pillow, matplotlib.  Usage: python index_checks.py <Analisis folder>"""
+Usage: python scripts/checks/july_index.py <folder with the processed layers>
+The July index and its problems are described in README.md, section 1. """
 import sys, json
 from pathlib import Path
 import numpy as np
 from PIL import Image
 from scipy.stats import spearmanr
-import matplotlib; matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from matplotlib.colors import LinearSegmentedColormap
 Image.MAX_IMAGE_PIXELS = None
-B = Path(sys.argv[1]); OUT = Path(__file__).parent / "out"
+B = Path(sys.argv[1]); OUT = Path(__file__).resolve().parents[2] / "results"
 rd = lambda p: np.array(Image.open(B / p)).astype("float32")
 P = "02_indicadores/"
 I1, I2, I3, I4, I5 = (rd(P + p) for p in ("degradacion/I1_degradacion.tif", "presion_antropica/I2_presion_antropica.tif",
@@ -40,19 +38,12 @@ def desc(a, m, name):
 def mk(expr, m): a = np.full(v.shape, np.nan, "float32"); a[m] = expr[m]; return a
 desc(july, v, "july")
 desc(mk(20 * (I1 + I2 + I3 + I4 + I5), has5), has5, "b1_west_masked_5_indicators")
-four = mk(25 * (I1 + I2 + I3 + I4), v); T4 = desc(four, v, "b2_same_4_indicators_everywhere")
+desc(mk(25 * (I1 + I2 + I3 + I4), v), v, "b2_same_4_indicators_everywhere")
 H = 1 - I1   # habitat quality once Natura 2000 is taken out
 r["identity"] = dict(note="I3 without Natura = 1 - I1, so with equal weights I1 and I3 cancel", max_abs_err=float(np.nanmax(abs((3 * I3 - n2k) / 2 - H)[v])))
 desc(mk(25 * (I1 + I2 + H + I4), v), v, "d1_four_ind_natura_only_in_I4")
 desc(mk(100 * (I1 + I2 + I3) / 3, v), v, "d2_natura_only_in_I3")
 desc(mk(100 * (I1 + I2) / 2, v), v, "d3_no_natura_need_only")
 r["top_in_built_up_july_km2"] = float((T & (wc == 50)).sum() / 100); r["built_up_km2"] = float((v & (wc == 50)).sum() / 100)
-(OUT / "index_checks.json").write_text(json.dumps(r, indent=1))
+(OUT / "july_index_checks.json").write_text(json.dumps(r, indent=1))
 print(json.dumps(r, indent=1))
-cm = LinearSegmentedColormap.from_list("m", ["#f2f3f1", "#a9b3ad", "#0f4c3a", "#0b0f0d"])
-fig, ax = plt.subplots(1, 2, figsize=(9, 8), dpi=130)
-for x, t, ti in ((ax[0], T, "July index: top priority class"), (ax[1], T4, "Same four indicators everywhere")):
-    img = np.ones(v.shape + (3,)); img[v] = (.88, .89, .88); img[t] = (.06, .30, .23); img[t & west] = (.93, .27, .17)
-    x.imshow(img[::3, ::3]); x.set_title(ti, loc="left", fontsize=11); x.axis("off")
-fig.text(.02, .03, "Green: top quarter of the index. Red: top quarter where the biodiversity indicator is missing.", fontsize=9)
-fig.set_facecolor('white'); fig.tight_layout(rect=(0, .05, 1, .97)); fig.savefig(OUT / "west_strip_before_after.png")

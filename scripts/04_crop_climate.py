@@ -1,4 +1,7 @@
-"""Check the global CHELSA files and crop them to the study window."""
+"""Check the global CHELSA files and crop them to the study window.
+
+Usage: python scripts/04_crop_climate.py   (needs data/chelsa/global_bio1.tif, global_bio12.tif and global_bio15.tif)
+"""
 from pathlib import Path
 import numpy as np, rasterio
 from rasterio.windows import from_bounds

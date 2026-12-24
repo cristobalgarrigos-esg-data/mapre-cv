@@ -1,4 +1,4 @@
-"""Rerun of July against the saved July results. Args: <saved Analisis> <rerun Analisis>"""
+"""Rerun of July against the saved July results. Args: <saved folder> <rerun folder>"""
 import sys; from pathlib import Path
 import numpy as np, rasterio, pandas as pd
 a, b = map(Path, sys.argv[1:3])

@@ -7,6 +7,7 @@ training_table*.csv
 data/
 *.tif
 *.tiff
+*.npz
 *.gpkg
 *.shp
 .venv/
@@ -19,3 +20,6 @@ logs/
 node_modules/
 figures/story/source/out/
 figures/story/source/package*.json
+figures/story/source/m_*.png
+figures/story/source/data.js
+.ipynb_checkpoints/

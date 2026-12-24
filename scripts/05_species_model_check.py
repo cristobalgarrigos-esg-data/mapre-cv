@@ -1,6 +1,6 @@
 """Does the species model predict places it has not seen? Climate source swapped, spatial blocks held out.
 
-Usage: python species_model_check.py <run folder with Análisis/> <GBIF csv>
+Usage: python scripts/05_species_model_check.py <folder with the processed layers> <GBIF csv>
 Repeats the July set-up (same variables, forest and 4x4 blocks) for several draws of pseudo-absences.
 Prints and saves scores only: no coordinates leave this script.
 """
