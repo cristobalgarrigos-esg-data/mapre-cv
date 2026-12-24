@@ -1,0 +1,107 @@
+{
+ "crs": "EPSG:25830",
+ "extent": {
+  "west": 626500.0,
+  "south": 4190800.0,
+  "east": 815600.0,
+  "north": 4519200.0
+ },
+ "pixels": [
+  1036,
+  1800
+ ],
+ "metres_per_pixel": 182.52895752895753,
+ "classes": {
+  "0": {
+   "label": "outside or water",
+   "rgb": [
+    255,
+    255,
+    255
+   ]
+  },
+  "1": {
+   "label": "built-up",
+   "rgb": [
+    120,
+    126,
+    123
+   ]
+  },
+  "2": {
+   "label": "neither",
+   "rgb": [
+    226,
+    228,
+    226
+   ]
+  },
+  "3": {
+   "label": "high need only",
+   "rgb": [
+    244,
+    190,
+    120
+   ]
+  },
+  "4": {
+   "label": "near healthy nature only",
+   "rgb": [
+    170,
+    205,
+    185
+   ]
+  },
+  "5": {
+   "label": "priority",
+   "rgb": [
+    138,
+    58,
+    178
+   ]
+  },
+  "6": {
+   "label": "healthy nature",
+   "rgb": [
+    20,
+    90,
+    66
+   ]
+  }
+ },
+ "yes_no": {
+  "0": "outside",
+  "1": "no",
+  "2": "yes"
+ },
+ "percent_maps": "robustness and need: pixel value is 0 to 100, 254 is built-up land (not scored), 255 is outside the region or water",
+ "zones": [
+  {
+   "zone": 1,
+   "west": 688800.0,
+   "north": 4275500.0,
+   "east": 703800.0,
+   "south": 4260500.0,
+   "metres_per_pixel": 100,
+   "pixels": 150
+  },
+  {
+   "zone": 2,
+   "west": 660200.0,
+   "north": 4425900.0,
+   "east": 675200.0,
+   "south": 4410900.0,
+   "metres_per_pixel": 100,
+   "pixels": 150
+  },
+  {
+   "zone": 3,
+   "west": 683600.0,
+   "north": 4210400.0,
+   "east": 698600.0,
+   "south": 4195400.0,
+   "metres_per_pixel": 100,
+   "pixels": 150
+  }
+ ]
+}

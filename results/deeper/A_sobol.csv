@@ -1,0 +1,5 @@
+choice,first_order,first_low,first_high,total,total_low,total_high
+degradation weight,0.009,-0.037,0.051,0.011,0.01,0.013
+high-need share,0.15,-0.019,0.324,0.171,0.151,0.196
+distance,0.819,0.431,1.189,0.822,0.741,0.907
+patch size,0.007,-0.031,0.047,0.009,0.008,0.01

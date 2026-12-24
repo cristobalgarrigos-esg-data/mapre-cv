@@ -48,7 +48,8 @@ def sample(L, x, y):
     return X, np.isfinite(X).all(1) & np.isfinite(wc[r, c])
 
 rf = lambda: RandomForestClassifier(300, min_samples_leaf=2, class_weight="balanced", random_state=42, n_jobs=4)
-rows = []
+rows, folds = [], []
+hidden = np.random.default_rng(42).permutation(16) + 1  # random block numbers, so results cannot be placed on a map
 for name, clim in (("WorldClim", world), ("CHELSA", chelsa)):
     L = base | clim; px, py = pt.x.to_numpy(), pt.y.to_numpy(); Xp, k = sample(L, px, py); Xp, px, py = Xp[k], px[k], py[k]
     for seed in SEEDS:
@@ -61,8 +62,12 @@ for name, clim in (("WorldClim", world), ("CHELSA", chelsa)):
             te = blk == b
             if y[~te].sum() < 2: continue
             oof[te] = rf().fit(F[~te], y[~te]).predict_proba(F[te])[:, 1]
-            if len(np.unique(y[te])) == 2: aucs.append(roc_auc_score(y[te], oof[te]))
+            if len(np.unique(y[te])) == 2:
+                aucs.append(roc_auc_score(y[te], oof[te]))
+                folds.append(dict(climate=name, seed=seed, block=int(hidden[b]), auc=aucs[-1]))
         m = np.isfinite(oof)
         rows.append(dict(climate=name, seed=seed, positives=len(Xp), blocks_scored=len(aucs), mean_block_auc=np.mean(aucs), sd_block_auc=np.std(aucs, ddof=1), pooled_auc=roc_auc_score(y[m], oof[m])))
+(ROOT / "results/deeper").mkdir(exist_ok=True)
+pd.DataFrame(folds).sort_values(["climate", "seed", "block"]).round(3).to_csv(ROOT / "results/deeper/F_species_auc_by_block.csv", index=False)
 d = pd.DataFrame(rows); d.round(3).to_csv(ROOT / "results/species_model_check.csv", index=False)
 print(d.round(3).to_string(index=False)); print(d.groupby("climate")[["positives", "blocks_scored", "mean_block_auc", "pooled_auc"]].agg(["mean", "min", "max"]).round(3).to_string())
