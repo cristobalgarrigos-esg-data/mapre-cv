@@ -61,3 +61,28 @@ For each one: area with priority, and how much of it overlaps with the base resu
 **1. Healthy nature is no longer a candidate (24 December 2026).** In the first run, 945 of the 2,119 km2 of priority land (45%) also counted as healthy nature. The same cell was both the place to restore and the source of its recovery, and its distance to healthy nature was zero by definition. Those cells are now left out of the priority class. Everything else (ranks, weights, thresholds) is as first written. The first result is kept in `results/v1_as_first_written/`.
 
 **2. The biodiversity model stays out, although it passed the limit (24 December 2026).** With CHELSA climate, the mean spatial AUC over five draws of pseudo-absences was 0.72, just above the 0.70 set in advance. It is still left out, for three reasons: one of the five draws fell to 0.64; only 5 of the 16 spatial blocks could be scored, with 22 usable records; and the plan did not say how the model would enter the index, so any rule written now would be chosen after seeing the map. This departs from the plan. The scores are in `results/species_model_check.csv`.
+
+# Deeper analysis: plan
+
+Written on 24 December 2026, before any of these results were calculated. The index itself, the eleven sensitivity cases and the 1,174 km2 of priority land were already known. The index definition does not change. All random steps use seed 42.
+
+**A. Robustness.** The four numerical choices vary at the same time, instead of one by one:
+
+| Choice | Range | Why |
+|---|---|---|
+| Weight of degradation in Need | 0.25 to 0.75, uniform | neither half of Need drops below a quarter |
+| Share of cells with high need | 25% to 40%, uniform | same limits as the first sensitivity test |
+| Distance to healthy nature | 0.5 to 2 km, uniform | same limits |
+| Minimum patch | 25 to 500 ha, 14 log-spaced values | same limits; spaced by ratio because sizes span a factor of 20 |
+
+Two independent samples of 512 settings (Sobol sequence) give 1,024 maps. For each cell: the share of maps in which it is priority land. "Robust" means at least 90%, "likely" at least 50%. The percentages describe how much the result depends on these choices. They are not the probability that restoration works. First-order and total Sobol indices show which choice moves the total area most, with 95% intervals from 1,000 bootstrap resamples. The scenario "any natural cover counts as healthy nature" is a different definition, so it is run apart, with 256 settings.
+
+**B. Is land less degraded near healthy nature?** Land that could be restored only. Mean Need and share of high need in 0.5 km bands of distance, from 0 to 10 km. The one-number summary is Spearman's correlation between Need and distance up to 10 km. Neighbouring cells are not independent, so 95% intervals come from resampling whole 10 km blocks, 2,000 times. There is a relationship if the interval of the correlation leaves out zero; below 0.1 in size it is called negligible. Two checks: (1) land cover plays a part in both axes, so the analysis is repeated after subtracting the mean Need of each land cover class; (2) Natura 2000 sites are only mapped inside the region, so it is repeated without cells that are closer to the edge of the region than to healthy nature.
+
+**C. Need against distance.** Area in a grid of 50 x 40 steps of Need and distance (0 to 10 km). The priority area is compared with the area expected if the two high classes were independent among land that could be restored, with the same block bootstrap.
+
+**D. Where.** The three zoom windows are chosen by rule: 15 km squares with the most robust priority land from A, centres at least 40 km apart, in order. Totals by municipality are added only if official open boundaries are available.
+
+**E. Before and after.** July top class, the area without climate data and the present map, on the same grid.
+
+**F. Species model.** AUC for each held-out block and repeat, for both climate sources, with the same set-up as `species_model_check.py`. Blocks are numbered at random, with no coordinates.
