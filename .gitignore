@@ -1,0 +1,17 @@
+# Never publish: precise locations of threatened species
+*GBIF*.csv
+tabla_entrenamiento*.csv
+training_table*.csv
+*.pkl
+# Data are downloaded, not redistributed
+data/
+*.tif
+*.tiff
+*.gpkg
+*.shp
+.venv/
+__pycache__/
+# Working copies of the July version
+original_july/
+run_july/
+logs/

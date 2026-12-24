@@ -1,0 +1,11 @@
+climate,seed,positives,blocks_scored,mean_block_auc,sd_block_auc,pooled_auc
+WorldClim,42,18,4,0.629,0.295,0.74
+WorldClim,43,18,4,0.668,0.348,0.774
+WorldClim,44,18,4,0.627,0.292,0.729
+WorldClim,45,18,4,0.577,0.381,0.734
+WorldClim,46,18,4,0.541,0.36,0.727
+CHELSA,42,22,5,0.708,0.288,0.811
+CHELSA,43,22,5,0.793,0.239,0.842
+CHELSA,44,22,5,0.639,0.253,0.817
+CHELSA,45,22,5,0.761,0.18,0.856
+CHELSA,46,22,5,0.698,0.288,0.817

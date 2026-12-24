@@ -1,0 +1,12 @@
+case,priority_km2,pct_of_base_kept,jaccard,pct_inside_natura
+base,2118.74,100.0,1.0,58.858
+degradation weight 0.25,2182.52,85.831,0.732,57.349
+degradation weight 0.75,2190.0,80.29,0.652,62.18
+high need 25%,1411.74,66.631,0.666,54.231
+high need 40%,2737.62,100.0,0.774,61.513
+within 0.5 km,1651.01,77.924,0.779,73.285
+within 2 km,2998.39,100.0,0.707,43.051
+patch 25 ha,2174.48,100.0,0.974,58.604
+patch 500 ha,2041.79,96.368,0.964,59.011
+natural cover anywhere,7228.61,100.0,0.293,17.813
+all of Natura 2000,2239.38,100.0,0.946,58.324

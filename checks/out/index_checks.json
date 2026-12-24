@@ -1,0 +1,91 @@
+{
+ "a_recomputed": {
+  "max_abs_diff": 7.62939453125e-06,
+  "same_valid_cells": true,
+  "top_class_cells_differing": 0,
+  "mean": 47.63584518432617,
+  "km2": 23090.22
+ },
+ "natura_recovered": {
+  "max_dist_from_0_or_1": 1.1920928955078125e-07,
+  "km2": 8219.97
+ },
+ "july": {
+  "km2": 23090.22,
+  "pct_top_west": 63.258066370648926,
+  "pct_top_rest": 19.381032017280916,
+  "pct_top_inside_natura": 45.35040882144339,
+  "pct_top_outside_natura": 13.750878431768127,
+  "share_of_top_in_natura": 64.57753725370632,
+  "top_cells_shared_with_july": 100.0,
+  "rho_july": 0.9999999999999999,
+  "rho_degradation_I1": 0.1419753400451905,
+  "rho_connectivity_I4": 0.7042788253350115
+ },
+ "b1_west_masked_5_indicators": {
+  "km2": 20133.19,
+  "pct_top_west": null,
+  "pct_top_rest": 25.0001117557625,
+  "pct_top_inside_natura": 52.35852278470984,
+  "pct_top_outside_natura": 9.369753834603015,
+  "share_of_top_in_natura": 76.14814873681784,
+  "top_cells_shared_with_july": 77.52378151995104,
+  "rho_july": 1.0,
+  "rho_degradation_I1": 0.08227298208992806,
+  "rho_connectivity_I4": 0.7704919076040411
+ },
+ "b2_same_4_indicators_everywhere": {
+  "km2": 23090.22,
+  "pct_top_west": 25.50532121757304,
+  "pct_top_rest": 24.925806591007188,
+  "pct_top_inside_natura": 66.85060894382826,
+  "pct_top_outside_natura": 1.865873135959382,
+  "share_of_top_in_natura": 95.19346702329642,
+  "top_cells_shared_with_july": 59.654295494546616,
+  "rho_july": 0.8360537667997777,
+  "rho_degradation_I1": -0.020391028201291152,
+  "rho_connectivity_I4": 0.8974086156590831
+ },
+ "identity": {
+  "note": "I3 without Natura = 1 - I1, so with equal weights I1 and I3 cancel",
+  "max_abs_err": 5.960464477539063e-08
+ },
+ "d1_four_ind_natura_only_in_I4": {
+  "km2": 23090.22,
+  "pct_top_west": 26.217522311237968,
+  "pct_top_rest": 30.920038006893098,
+  "pct_top_inside_natura": 63.81008689812736,
+  "pct_top_outside_natura": 11.803971015954675,
+  "share_of_top_in_natura": 74.92618331678678,
+  "top_cells_shared_with_july": 52.14893328286039,
+  "rho_july": 0.7493940564279085,
+  "rho_degradation_I1": -0.10266046295763033,
+  "rho_connectivity_I4": 0.8223005484701903
+ },
+ "d2_natura_only_in_I3": {
+  "km2": 23090.22,
+  "pct_top_west": 25.64870833234698,
+  "pct_top_rest": 24.904746838429478,
+  "pct_top_inside_natura": 60.03330912399923,
+  "pct_top_outside_natura": 5.634337015181319,
+  "share_of_top_in_natura": 85.4858156519811,
+  "top_cells_shared_with_july": 60.82084898208074,
+  "rho_july": 0.7392045684179239,
+  "rho_degradation_I1": 0.21683458578919262,
+  "rho_connectivity_I4": 0.5868747893459043
+ },
+ "d3_no_natura_need_only": {
+  "km2": 23090.22,
+  "pct_top_west": 36.49032982418169,
+  "pct_top_rest": 23.312450734334696,
+  "pct_top_inside_natura": 9.07777035682612,
+  "pct_top_outside_natura": 33.80158369899632,
+  "share_of_top_in_natura": 12.926478154444206,
+  "top_cells_shared_with_july": 38.89584708370795,
+  "rho_july": 0.13859588333109835,
+  "rho_degradation_I1": 0.8867858352582453,
+  "rho_connectivity_I4": -0.3559423662096063
+ },
+ "top_in_built_up_july_km2": 559.08,
+ "built_up_km2": 1072.83
+}

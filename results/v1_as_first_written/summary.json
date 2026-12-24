@@ -1,0 +1,28 @@
+{
+ "land_km2": 23125.91,
+ "eligible_km2": 22017.39,
+ "built_up_left_out_km2": 1080.2,
+ "no_data_km2": 28.32,
+ "healthy_nature_km2": 7681.06,
+ "need_cut": 0.6123363971710205,
+ "high_need_km2": 7339.13,
+ "high_opportunity_km2": 10509.13,
+ "priority_km2": 2118.74,
+ "priority_pct_of_eligible": 9.623029795993075,
+ "priority_pct_inside_natura": 58.858094905462686,
+ "eligible_pct_inside_natura": 37.131467444597206,
+ "rho_need_opportunity": -0.3647309093873491,
+ "rho_need_degradation": 0.7905764676707351,
+ "rho_need_pressure": 0.7827710291858505,
+ "priority_by_cover_km2": {
+  "Tree cover": 458.97,
+  "Shrubland": 392.14,
+  "Grassland": 803.92,
+  "Cropland": 374.64,
+  "Bare or sparse": 85.29,
+  "Wetland": 3.78
+ },
+ "july_top_km2": 5772.58,
+ "priority_also_top_in_july_pct": 67.2088127849571,
+ "july_top_built_up_km2": 559.08
+}
