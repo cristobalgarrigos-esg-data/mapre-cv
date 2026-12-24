@@ -15,7 +15,7 @@ Each 100 m cell gets two separate scores:
 - **Need:** how degraded the cell is, and how much pressure it gets from people and roads.
 - **Opportunity:** how close it is to healthy nature, meaning natural cover inside Natura 2000 in patches of at least 100 ha.
 
-Priority land is in the top third for need and has healthy nature within 1 km. Water, built-up land and the healthy nature itself are not candidates. The definitions were written before the map was made. Two later decisions are listed in [METHODS_INDEX.md](METHODS_INDEX.md).
+Priority land is in the top third for need and has healthy nature within 1 km. Counting only land that could be restored, 6,394 km² have high need and 2,837 km² have healthy nature within 1 km. Priority land is where both overlap. Water, built-up land and the healthy nature itself are not candidates. The definitions were written before the map was made. Two later decisions are listed in [METHODS_INDEX.md](METHODS_INDEX.md).
 
 ## What changed from the first version
 
