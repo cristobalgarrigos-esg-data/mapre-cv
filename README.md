@@ -1,82 +1,99 @@
-# MAPRE-CV: where to restore nature first
-
-**Which degraded land in the Valencian Community has healthy nature close by that could help it recover?**
-
 <picture>
-  <source media="(max-width: 600px)" srcset="figures/slide-mobile.webp">
-  <img src="figures/slide.webp" width="100%" alt="One-slide summary. 1,174 km² of degraded land sit within 1 km of healthy nature: 8% of the land that could be restored, 26% of it inside Natura 2000. Need covers 6,394 km², opportunity 2,837 km² and priority, where both overlap, 1,174 km². Overlap with this map when one choice changes: patch size 94–96%, need cut-off 73–84%, weights 71%, distance 57–60%, any natural cover counted as healthy 18%. Use it to shortlist sites, then check them in the field.">
+  <source media="(max-width: 600px)" srcset="figures/story/hero-mobile.webp">
+  <img src="figures/story/hero.webp" width="100%" alt="Where should nature be restored first? A map of the Valencian Community, redrawn 1,024 times to see what holds.">
 </picture>
 
-The map finds **1,174 km² of priority land**, 8% of the land that could be restored. It is a first filter for deciding where to look, not a list of sites ready for a project. This is a pilot and has not been validated in the field.
+EU countries have to restore damaged nature, and nobody can restore everything at once. **So where do you start?** This project answers that for the Valencian Community, with open data and 100 m map cells. Then it tries to prove its own answer wrong.
 
-By Cristóbal Garrigós.
+**In short**
 
-## How it works
+- **1,174 km²** of damaged or pressured land has healthy nature within 1 km. That is 8% of the land that could be restored.
+- **501 km²** of it stays on the map in at least 90% of 1,024 versions with different rules. Start there.
+- It is a pilot. It tells you where to look first, and nobody has checked it in the field yet.
 
-Each 100 m cell gets two separate scores:
+## 1. The first answer was wrong
 
-- **Need:** how degraded the cell is, and how much pressure it gets from people and roads.
-- **Opportunity:** how close it is to healthy nature, meaning natural cover inside Natura 2000 in patches of at least 100 ha.
+My first map, in July 2026, added five indicators into one number. The west of the region lit up as urgent. The edges were suspiciously straight.
 
-Priority land is in the top third for need and has healthy nature within 1 km. Counting only land that could be restored, 6,394 km² have high need and 2,837 km² have healthy nature within 1 km. Priority land is where both overlap. Water, built-up land and the healthy nature itself are not candidates. The definitions were written before the map was made. Two later decisions are listed in [METHODS_INDEX.md](METHODS_INDEX.md).
+<picture>
+  <source media="(max-width: 600px)" srcset="figures/story/before-mobile.webp">
+  <img src="figures/story/before.webp" width="100%" alt="Three maps: the July map, the area without climate data, and the new map. In July, 63% of the area without climate data came out in the top class, against 19% elsewhere. Now it is 6% against 5%.">
+</picture>
 
-## What changed from the first version
+The climate data did not reach that strip, so one indicator was missing there and the other four pushed the score up. Checking it uncovered two more problems. Two indicators came from the same data with opposite signs and largely cancelled out, and Natura 2000 counted twice.
 
-The first version, from July 2026, added five indicators into one number. Checking it showed three problems:
+## 2. A better question
 
-| Problem | Effect | Now |
-|---|---|---|
-| Climate data were missing for about 2,950 km², mostly in the west, and those cells were scored with four indicators instead of five | 63% of that area came out as top priority, against 19% elsewhere | Every cell uses the same indicators |
-| Degradation and habitat quality came from the same data with opposite signs | They largely cancelled out, so the index hardly rose with degradation (rank correlation 0.14) | Need is kept apart from opportunity |
-| Natura 2000 was counted twice | 65% of top priority fell inside protected areas, which cover 36% of the territory | It counts once |
+One number was hiding two different questions, so I split them:
 
-Of the new priority land, 26% is inside Natura 2000.
+- **Need:** how damaged is this land, and how much pressure do people and roads put on it?
+- **Opportunity:** is there healthy nature close enough to help it recover?
 
-## How solid is it?
+<picture>
+  <source media="(max-width: 600px)" srcset="figures/story/quad-mobile.webp">
+  <img src="figures/story/quad.webp" width="100%" alt="Land that could be restored, by need and distance to healthy nature. High need covers 6,394 km², healthy nature within 1 km covers 2,837 km², and both together cover 1,174 km².">
+</picture>
 
-![Overlap with the base map when one choice changes](figures/sensitivity.png)
+Land is a priority only when both answers are yes. A very high score on one cannot make up for the other.
 
-Changing the patch size hardly matters. Changing the weights or the need threshold keeps most of the map. **The definition of healthy nature matters most:** if any natural cover counted, inside or outside Natura 2000, the two maps would share only 18% of their combined area. That is a choice to agree with whoever uses the map.
+## 3. The answer
 
-### The species model
+<picture>
+  <source media="(max-width: 600px)" srcset="figures/story/map-mobile.webp">
+  <img src="figures/story/map.webp" width="100%" alt="Map of the Valencian Community with 1,174 km² of priority land around the edges of healthy nature. It is 8% of the land that could be restored, and 26% of it is inside Natura 2000.">
+</picture>
 
-The July index also used a random forest that predicts where threatened species could live. It is not part of the new index. Tested on areas it had not seen, and repeated with five sets of random background points, it scored a mean AUC of 0.61 with the original climate data (WorldClim 2.1) and 0.72 with CHELSA (0.5 is chance, 1 is perfect). The two are not a strict comparison, because CHELSA also recovers four records that had no climate data. With only 22 usable records, results swing widely between areas.
+<picture>
+  <source media="(max-width: 600px)" srcset="figures/story/zooms-mobile.webp">
+  <img src="figures/story/zooms.webp" width="100%" alt="Three 15 km squares with the most robust priority land: Petrer, Castalla and Sax; Alpuente and Titaguas; Orihuela and Pilar de la Horadada.">
+</picture>
 
-## Limits
+## 4. Would it survive a sceptic?
 
-- Need is measured from land cover, greenness on one date (10 July 2026), population and roads. It does not see soil, water quality or fire history.
-- Land cover plays a part in both scores: the cell itself in need, its surroundings in opportunity.
-- Sparse natural vegetation in dry areas can look degraded in summer.
-- Nothing has been checked in the field, and land ownership and cost are not included.
+Every map like this depends on choices. How close is close? How damaged is damaged? I changed the four numerical choices at the same time, 1,024 times, and counted how often each cell stayed a priority.
 
-## Run it
+<picture>
+  <source media="(max-width: 600px)" srcset="figures/story/robust-mobile.webp">
+  <img src="figures/story/robust.webp" width="100%" alt="Robustness map. 501 km² are priority land in at least 90% of 1,024 versions. The total ranges from 639 to 2,145 km² in 95% of them. Distance explains 82% of the variation.">
+</picture>
 
-Python 3.12, Windows. From this folder:
+The total moves a lot, from 639 to 2,145 km². A core of 501 km² holds. **The definition of healthy nature matters even more.** If any natural cover counted, inside or outside Natura 2000, the typical overlap with this map would fall to 16%. That is a decision to agree with whoever uses it.
 
-```
-python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.lock.txt
-.venv\Scripts\python scripts\priority_index.py <folder with the processed layers>
-.venv\Scripts\python scripts\figures.py
-```
+## 5. What the data did not say
 
-The processed layers are not included. They come from the public sources below.
+It would be a neat story if the damaged land sat right next to healthy nature. I tested it.
 
-## Data
+<picture>
+  <source media="(max-width: 600px)" srcset="figures/story/gradient-mobile.webp">
+  <img src="figures/story/gradient.webp" width="100%" alt="Share of land with high need by distance to healthy nature. It goes from 44% in the first 500 metres to 39% and then up to 55% beyond 8 km. Spearman correlation 0.08, 95% interval 0.03 to 0.13.">
+</picture>
 
-| Layer | Source | Licence |
-|---|---|---|
-| Land cover 2021 | ESA WorldCover v200 | CC BY 4.0 |
-| Population 2025 | GHSL-POP R2023A, European Commission JRC | CC BY 4.0 |
-| Greenness (NDVI), 10 July 2026 | Contains modified Copernicus Sentinel data 2026 | Free and open |
-| Protected areas | Natura 2000, MITECO | Open data, cite source |
-| Roads and boundary | © OpenStreetMap contributors | ODbL |
-| Elevation (species model) | MDT25, IGN Spain | CC BY 4.0 |
-| Climate 1981-2010 (species model) | [CHELSA V2.1](https://doi.org/10.16904/envidat.228.v2.1), Karger et al. 2017, [Scientific Data 4, 170122](https://doi.org/10.1038/sdata.2017.122) | CC0 |
-| Species records (species model) | GBIF.org occurrence records, 2026 | Set by each data publisher |
+It does not. There is slightly less priority land than chance would give: 0.93 times what you would expect if need and closeness were unrelated (95% interval 0.87 to 0.99). The map shows where the two meet, not that one causes the other.
 
-Records of threatened species and the training table are not published here, because precise locations could put those species at risk. The priority map does not use them. The DOI of the original GBIF download was not kept, so the species model cannot be repeated exactly from public data.
+## 6. What I left out
 
-## Checking the July version
+The first version also used a machine learning model to predict where threatened species could live. Its average looked acceptable. The detail did not.
 
-The July steps were run again from the original inputs. All five input layers and the four indicators that do not use the model came out identical, cell by cell. The species model did not: its values differ by 0.05 on average (0.29 at most), and 9% of cells change priority class in the July map. This does not affect the new map, which does not use the model. The training table is identical, so the likely cause is the software: July used scikit-learn 1.8.0 and this run used 1.10.0. That was not tested by going back to the old version.
+<picture>
+  <source media="(max-width: 600px)" srcset="figures/story/species-mobile.webp">
+  <img src="figures/story/species.webp" width="100%" alt="Species model AUC by area and repeat. The mean is 0.61 with WorldClim and 0.72 with CHELSA, but single areas range from 0.02 to 1.">
+</picture>
+
+With 22 usable records, it was excellent in some areas and worse than chance in others. It narrowly passed the limit I had set, and I still left it out.
+
+## Before you use it
+
+- Need comes from land cover, one satellite date (10 July 2026), population and roads. It does not see soil, water quality or fire history, and dry vegetation can look damaged in summer.
+- Part of the pattern follows roads, because distance to roads is part of need.
+- Natura 2000 stops at the regional border in this data, so healthy nature next door is missing.
+- Robust means the result depends little on my choices. It does not mean restoration will work there.
+- Land ownership and cost are not included.
+
+## Look inside
+
+- [Method, and every decision changed after seeing a result](METHODS_INDEX.md)
+- [Run it yourself, data sources and licences](docs/REPRODUCE.md)
+
+Built with Python: rasterio, GeoPandas, SciPy and scikit-learn.
+
+By Cristóbal Garrigós · [Profile](https://github.com/cristobalgarrigos-esg-data) · [LinkedIn](https://www.linkedin.com/in/cristobalgarrigos)

@@ -86,3 +86,7 @@ Two independent samples of 512 settings (Sobol sequence) give 1,024 maps. For ea
 **E. Before and after.** July top class, the area without climate data and the present map, on the same grid.
 
 **F. Species model.** AUC for each held-out block and repeat, for both climate sources, with the same set-up as `species_model_check.py`. Blocks are numbered at random, with no coordinates.
+
+## What was not done
+
+Totals by municipality (part D) were not calculated. Everything else was run as planned. Results are in `results/deeper/`.

@@ -15,3 +15,7 @@ __pycache__/
 original_july/
 run_july/
 logs/
+# Figure build files
+node_modules/
+figures/story/source/out/
+figures/story/source/package*.json
