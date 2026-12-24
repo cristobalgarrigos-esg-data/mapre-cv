@@ -2,6 +2,11 @@
 
 **Which degraded land in the Valencian Community has healthy nature close by that could help it recover?**
 
+<picture>
+  <source media="(max-width: 600px)" srcset="figures/slide-mobile.webp">
+  <img src="figures/slide.webp" width="100%" alt="One-slide summary. 1,174 km² of degraded land sit within 1 km of healthy nature: 8% of the land that could be restored, 26% of it inside Natura 2000. Need covers 6,394 km², opportunity 2,837 km² and priority, where both overlap, 1,174 km². Overlap with this map when one choice changes: patch size 94–96%, need cut-off 73–84%, weights 71%, distance 57–60%, any natural cover counted as healthy 18%. Use it to shortlist sites, then check them in the field.">
+</picture>
+
 ![Map of priority land for restoration in the Valencian Community](figures/priority_map.png)
 
 The map finds **1,174 km² of priority land**, 8% of the land that could be restored. It is a first filter for deciding where to look, not a list of sites ready for a project. This is a pilot and has not been validated in the field.
