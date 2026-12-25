@@ -1,59 +1,81 @@
 <!DOCTYPE html><meta charset=utf-8><style>
-@font-face{font-family:I;src:url(inter.woff2);font-weight:100 900}
-*{box-sizing:border-box;margin:0}body{font-family:I,sans-serif;color:#f2f3f7;-webkit-font-smoothing:antialiased;background:transparent}
-#f{position:relative;overflow:hidden;border-radius:14px;background:#0d0f16;border:1px solid #2a2f3c;width:850px;padding:30px 34px}
-.m #f{width:390px;padding:24px 20px}
-h1{font-weight:750;letter-spacing:-.03em;line-height:1.08}h2{font-weight:680;font-size:21px;letter-spacing:-.015em;line-height:1.25}
-.m h2{font-size:19px}h3{font-size:15px;font-weight:650;line-height:1.3}
-p{color:#b4b9c6;font-size:14px;line-height:1.5}.sub{margin-top:5px;margin-bottom:22px}
-.row{display:flex;gap:26px}.m .row{flex-direction:column}
-b.n{display:block;font-size:30px;font-weight:720;letter-spacing:-.025em;line-height:1.1}.m b.n{font-size:27px}
-svg{display:block;overflow:visible}svg text{font-family:I;fill:#b4b9c6;font-size:13px}svg text.w{fill:#f2f3f7;font-weight:620}
-.l{display:flex;flex-wrap:wrap;gap:8px 18px;color:#b4b9c6;font-size:13.5px}.l i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px}
-.px{image-rendering:pixelated}img{display:block}.map{position:relative}.c{position:absolute;font-size:13px;color:#f2f3f7;font-weight:560;text-shadow:0 0 4px #0d0f16,0 0 4px #0d0f16,0 0 4px #0d0f16}.c:before{content:'';position:absolute;left:-10px;top:5px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #0d0f16}
+@font-face{font-family:Manrope;src:url(manrope.woff2);font-weight:200 800}
+@font-face{font-family:Michroma;src:url(michroma.woff2)}
+:root{--map:#070809;--panel:#0e1012;--bar:#181b1e;--on:#24282c;--track:#2a2e32;--ink:#eef1f3;--ink2:#a0a7ad;--mark:#8b939a;--accent:#a9d3e0}
+*{box-sizing:border-box;margin:0}body{font:500 14px/1.45 Manrope,sans-serif;color:var(--ink2);-webkit-font-smoothing:antialiased;background:transparent}
+#f{width:850px;overflow:hidden;border-radius:6px;background:var(--map);display:grid;grid-template-columns:282px 1fr}
+.panel{background:var(--panel);padding:32px 28px}.wide .panel{grid-column:1/-1;display:flex;gap:40px;justify-content:space-between;align-items:flex-end;padding-bottom:28px}
+.plot{position:relative;padding:32px 28px;display:flex;flex-direction:column;justify-content:center;min-width:0}.wide .plot{grid-column:1/-1}
+h2{font-weight:600;font-size:26px;line-height:1.12;letter-spacing:-.02em;color:var(--ink)}
+h3{font-weight:700;font-size:15px;line-height:1.3;color:var(--ink)}
+h2+p{margin-top:12px}
+.big{font:400 58px/1 Michroma;letter-spacing:-.06em;color:var(--ink);margin:32px 0 12px -3px;white-space:nowrap}.wide .big{margin:0 0 8px}
+.big+p{color:var(--ink)}
+.foot{grid-column:1/-1;background:var(--bar);display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:24px;padding:24px 28px}
+.foot b{display:block;font:400 23px/1.2 Michroma;letter-spacing:-.05em;color:var(--ink);margin-bottom:4px;white-space:nowrap}.foot p{font-size:13px}
+.list{margin-top:32px;display:grid;gap:12px}.list div{font-size:13px}.list span{display:flex;justify-content:space-between;color:var(--ink2)}
+.list b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}.list i{display:block;height:3px;background:var(--track);margin-top:6px}.list i:before{content:'';display:block;height:3px;width:var(--v);background:var(--mark)}.list .s i:before{background:var(--accent)}.list .s span{color:var(--ink)}
+.key{display:grid;gap:8px;margin-top:32px;font-size:13px}.key.row{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:24px}.key span{display:flex;gap:8px}.key i{flex:none;width:12px;height:12px;margin-top:3px}.key i.line{height:0;border-top:1px solid var(--mark);margin-top:9px}
+svg{display:block;overflow:visible}svg text{font:500 13px Manrope;fill:var(--ink2)}svg text.w{fill:var(--ink);font-weight:700}
+img{display:block}.px{image-rendering:pixelated}.map{position:relative;margin:0 auto}.map svg{position:absolute;inset:0}
+.m #f{width:390px;grid-template-columns:1fr}.m .panel,.m .plot{padding:24px}.m .wide .panel,.m .panel{display:block}.m .wide .big{margin:24px 0 8px}
+.m h2{font-size:25px}.m .foot{grid-auto-flow:row;grid-template-columns:1fr 1fr;padding:24px}.m .foot b{font-size:21px}
 </style><div id=f></div><script src=data.js></script><script>
-const q=new URLSearchParams(location.search),m=q.has('m');if(m)document.body.className='m';const W=m?348:780,$=document.getElementById('f');
-const PUR='#a97df5',LIL='#b993ff',GRN='#2f9a72',AMB='#c98a2e',LAND='#282d38',INK='#f2f3f7',MUT='#b4b9c6',AX='#3a404e',BG='#0d0f16';
-const T=(x,y,t,o='')=>`<text x="${x}" y="${y}" ${o}>${t}</text>`,L=(a,b,c,d,o='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${AX}" ${o}/>`;
-const leg=a=>`<div class=l>${a.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}</div>`;
-const mix=(c,t)=>`rgb(${[18,21,30].map((a,i)=>Math.round(a+(c[i]-a)*t))})`,km=n=>n.toLocaleString('en-GB');
+const q=new URLSearchParams(location.search),m=q.has('m');if(m)document.body.className='m';const $=document.getElementById('f');
+const INK='#eef1f3',INK2='#a0a7ad',MARK='#8b939a',ACC='#a9d3e0',LAND='#1b1f23',BUILT='#2e3338',NEAR='#343a40',HEALTHY='#4d555c',BAND='#24282c',GRID='#2a2e32',BG='#070809',PX=182.529;
+const T=(x,y,t,o='')=>`<text x="${x}" y="${y}" ${o}>${t}</text>`,L=(a,b,c,d,o='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${GRID}" ${o}/>`,km=n=>n.toLocaleString('en-GB');
+const panel=(h,p,n,u,x='')=>`<div class=panel><div><h2>${h}</h2>${p?`<p>${p}</p>`:''}</div><div><div class=big>${n}</div><p>${u}</p>${x}</div></div>`;
+const plot=(s,o='')=>`<div class=plot style="${o}">${s}</div>`,foot=a=>`<div class=foot>${a.map(([n,t])=>`<div><b>${n}</b><p>${t}</p></div>`).join('')}</div>`;
+const key=(a,c='')=>`<div class="key ${c}">${a.map(([k,t])=>`<span><i ${k=='line'?'class=line':`style="background:${k}"`}></i>${t}</span>`).join('')}</div>`;
+const list=(a,mx)=>`<div class=list>${a.map(([t,v,s,l])=>`<div class="${s?'s':''}"><span>${t}<b>${l||Math.round(v)+'%'}</b></span><i style="--v:${v/mx*100}%"></i></div>`).join('')}</div>`;
+// Contour lines: every line joins places at the same distance from healthy nature
+const contours=(w,sw,o=.5)=>`<svg viewBox="0 0 940 1800" width=${w} height=${w*1800/940}>${Object.entries(D.L).map(([k,d])=>`<path d="${d}" fill=none stroke="${MARK}" stroke-opacity=${o} stroke-width=${sw} />`).join('')}</svg>`;
+const towns=(k,a)=>`<svg>${a.map(([t,x,y,e])=>`<circle cx=${x*k} cy=${y*k} r=3 fill="${INK}" stroke="${BG}" stroke-width=2 /><text class=w x=${x*k+(e?-9:9)} y=${y*k+4} ${e?'text-anchor=end':''} stroke="${BG}" stroke-width=4 paint-order=stroke>${t}</text>`).join('')}</svg>`;
+const scale=(k,n,x,y)=>`<svg><g transform="translate(${x} ${y})">${T(n*1000/PX*k/2,-7,n+' km','text-anchor=middle')}<line x2=${n*1000/PX*k} stroke="${INK2}" stroke-width=2 /></g></svg>`;
+const C=[['València',543,806],['Castelló',686,487],['Alacant',513,1491]];
 const G={
-hero(){$.style.cssText=`height:${m?300:290}px;padding:0`;
- $.innerHTML=`<img src=m_rob.png style="position:absolute;width:${m?760:1010}px;${m?'left:-60px;top:-1000px':'left:240px;top:-1385px'}"><div style="position:absolute;inset:0;background:${m?'linear-gradient(180deg,#0d0f1600 30%,#0d0f16e0 58%,#0d0f16 75%)':'linear-gradient(90deg,#0d0f16 36%,#0d0f16b0 52%,#0d0f1600 74%)'}"></div>
- <div style="position:absolute;${m?'left:22px;right:16px;bottom:22px':'left:38px;top:66px;width:440px'}"><h1 style="font-size:${m?29:40}px">Where should nature be restored first?</h1><p style="margin-top:12px;font-size:${m?14.5:16.5}px">A map of the Valencian Community, redrawn 1,024 times to see what holds.</p></div>`},
-before(){const w=m?180:232,h=Math.round(w*1800/940);
- const it=[['m_july','July: my first map','Purple is the top class: 5,773 km².'],['m_gap','The missing data','Orange has no climate data: 2,957 km².'],['m_now','The new map','Purple is priority, green is healthy nature.']];
- const bars=[['July, inside the gap',63.3,LIL],['July, elsewhere',19.4,LIL],['Now, inside the gap',6.1,LIL],['Now, elsewhere',4.9,LIL]],bw=m?150:400,x0=m?142:160;
- $.innerHTML=`<h2>The west looked urgent because its data were missing</h2><p class=sub>Straight edges on a map of nature are a warning sign.</p>
- <div class=row style="justify-content:space-between;${m?'gap:20px':''}">${it.map(([f,a,b])=>m?`<div style="display:flex;gap:14px;align-items:center"><img src=${f}.png width=150><div><h3>${a}</h3><p>${b}</p></div></div>`:`<div style="width:${w}px"><img src=${f}.png width=${w-12}><h3 style="margin-top:14px">${a}</h3><p>${b}</p></div>`).join('')}</div>
- <h3 style="margin:28px 0 10px">Share of land in the top class</h3><svg width=${W} height=122>${bars.map(([t,v,c],i)=>{const y=i*30+(i>1?6:0);return T(0,y+15,t)+`<rect x=${x0} y=${y+3} width=${v/65*bw} height=16 rx=4 fill="${c}" opacity="${i%2?.55:1}"/>`+T(x0+v/65*bw+8,y+16,Math.round(v)+'%','class=w')}).join('')}</svg>`},
-quad(){const w=m?290:440,h=m?290:390,ox=44,oy=8,nx=20,ny=50,X=v=>ox+v/5*w,Y=v=>oy+h-v*h;let mx=0;D.C.forEach(r=>r.slice(0,nx).forEach(v=>mx=Math.max(mx,v)));
- let s='';D.C.forEach((r,j)=>r.slice(0,nx).forEach((v,i)=>{const t=Math.sqrt(v/mx),pr=i<4&&(j+.5)/ny>=.612;const a=.06+t*.94;s+=`<rect x=${X(i*.25)} y=${Y((j+1)/ny)} width=${w/nx+.5} height=${h/ny+.5} fill="${mix(pr?[196,164,255]:[140,152,178],pr?.2+t*.8:Math.min(1,.05+t*t*1.5))}"/>`}));
- s+=`<line x1=${X(1)} x2=${X(1)} y1=${oy} y2=${oy+h} stroke="${INK}" stroke-dasharray="4 4"/><line x1=${ox} x2=${ox+w} y1=${Y(.612)} y2=${Y(.612)} stroke="${INK}" stroke-dasharray="4 4"/>`;
- [0,1,2,3,4,5].forEach(v=>s+=T(X(v),oy+h+20,v,'text-anchor=middle'));s+=T(ox+w/2,oy+h+42,'Distance to healthy nature (km)','text-anchor=middle');
- s+=T(ox-8,oy+h,'Low','text-anchor=end')+T(ox-8,oy+12,'High','text-anchor=end')+`<text transform="translate(14 ${oy+h/2}) rotate(-90)" text-anchor=middle>Need</text>`;
- $.innerHTML=`<h2>Two questions, kept apart</h2><p class=sub>Each square is land that could be restored. Brighter means more of it.</p><div class=row style="gap:${m?22:38}px"><svg width=${ox+w+6} height=${oy+h+48} style="flex:none">${s}</svg>
- <div style="display:flex;flex-direction:column;gap:${m?18:22}px;${m?'':'padding-top:6px'}"><div><b class=n>6,394 km²</b><p>High need: the most degraded or pressured third.</p></div><div><b class=n>2,837 km²</b><p>High opportunity: healthy nature within 1 km.</p></div><div><b class=n style="color:${LIL}">1,174 km²</b><p>Both at once. This is the priority land, in purple.</p></div><p style="font-size:13px">Land farther than 5 km is counted but not drawn.</p></div></div>`},
-map(){const w=m?330:372,k=w/940,ct=[['València',543,806,1],['Castelló',686,487,1],['Alacant',513,1491,1]];
- const mp=`<div class=map style="width:${w}px;flex:none"><img src=m_now.png width=${w}>${ct.map(([t,x,y])=>`<span class=c style="left:${x*k+11}px;top:${y*k-8}px">${t}</span>`).join('')}<svg style="position:absolute;right:0;bottom:${m?6:20}px" width=${50000/182.529*k} height=26><line x1=0 x2=${50000/182.529*k} y1=22 y2=22 stroke="${MUT}" stroke-width=2 />${T(50000/182.529*k/2,14,'50 km','text-anchor=middle')}</svg></div>`;
- const tx=`<div><h2 style="font-size:${m?21:26}px">Start with the edges</h2><p style="margin:10px 0 ${m?20:28}px">Priority land follows the borders of nature in good shape. That is by design: the map looks for damaged land with a healthy neighbour.</p><div style="display:grid;grid-template-columns:${m?'1fr 1fr':'1fr'};gap:${m?18:24}px"><div><b class=n style="color:${LIL}">1,174 km²</b><p>of priority land</p></div><div><b class=n>8%</b><p>of the land that could be restored</p></div><div><b class=n>26%</b><p>of it is inside Natura 2000</p></div><div><b class=n>100 m</b><p>map cells</p></div></div><div style="margin-top:${m?22:34}px">${leg([[LIL,'Priority'],[GRN,'Healthy nature'],[LAND,'Other land'],['#5c6372','Built-up']])}</div></div>`;
- $.innerHTML=`<div class=row style="gap:${m?26:44}px;align-items:center">${tx}${mp}</div>`},
-robust(){const w=m?300:322,n=24,lo=400,hi=2600,bn=Array(n).fill(0);D.A.forEach(v=>bn[Math.min(n-1,Math.max(0,Math.floor((v-lo)/(hi-lo)*n)))]++);const cw=m?348:392,ch=120,X=v=>(v-lo)/(hi-lo)*cw,mx=Math.max(...bn);
- const hist=`<svg width=${cw} height=${ch+50}>${bn.map((v,i)=>`<rect x=${i*cw/n+1} y=${22+ch-v/mx*ch} width=${cw/n-2} height=${v/mx*ch} rx=2 fill="${PUR}" opacity=.8 />`).join('')}${L(0,22+ch,cw,22+ch)}<line x1=${X(1174)} x2=${X(1174)} y1=16 y2=${22+ch} stroke="${INK}" stroke-width=2 />${T(X(1174),10,'Published map: 1,174','class=w text-anchor=middle')}${[500,1000,1500,2000,2500].map(v=>T(X(v),ch+42,km(v),'text-anchor=middle')).join('')}</svg>`;
- const nm={'distance':'Distance','high-need share':'Need cut-off','degradation weight':'Weights','patch size':'Patch size'},s=[...D.S].sort((a,b)=>b[1]-a[1]),bx=100,bw=cw-150;
- const sob=`<svg width=${cw} height=104>${s.map(([k,v],i)=>T(0,i*26+14,nm[k])+`<rect x=${bx} y=${i*26+3} width=${Math.max(2,v*bw)} height=14 rx=3 fill="${PUR}"/>`+T(bx+v*bw+8,i*26+15,Math.round(v*100)+'%','class=w')).join('')}</svg>`;
- const key=`<svg width=${w} height=40><defs><linearGradient id=g><stop offset=0 stop-color="#282d38"/><stop offset=.5 stop-color="#764ebe"/><stop offset=1 stop-color="#f0e2ff"/></linearGradient></defs><rect width=${w} height=9 rx=4 fill="url(#g)"/>${T(0,28,'Never')}${T(w/2,28,'Half','text-anchor=middle')}${T(w,28,'Every map','text-anchor=end')}</svg>`;
- $.innerHTML=`<h2>501 km² stay on the map in at least 90% of 1,024 versions</h2><p class=sub>Weights, need cut-off, distance and patch size all changed at the same time.</p><div class=row style="gap:${m?28:50}px"><div><img src=m_rob.png width=${w} style="margin-bottom:16px">${key}</div><div style="display:flex;flex-direction:column;justify-content:space-between;gap:${m?24:30}px"><div><b class=n style="color:${LIL}">43%</b><p>of the priority land is robust. Those are the places to visit first.</p></div><div><h3 style="margin-bottom:12px">Priority area in each version (km²)</h3>${hist}<p style="font-size:13px;margin-top:4px">95% of versions fall between 639 and 2,145 km².</p></div><div><h3 style="margin-bottom:10px">What moves the total most</h3>${sob}<p style="font-size:13px;margin-top:4px">Total Sobol index. How far counts as close matters most.</p></div></div></div>`},
-zooms(){const w=m?348:244,Z=[[1,'Petrer, Castalla and Sax','Alacant',25],[2,'Alpuente and Titaguas','València',23],[3,'Orihuela and Pilar de la Horadada','Alacant',21]];
- $.innerHTML=`<h2>Three places to look first</h2><p class=sub>The 15 km squares with the most robust priority land, at least 40 km apart.</p><div class=row style="gap:${m?26:24}px">${Z.map(([z,a,b,k])=>`<div style="width:${w}px"><div style="position:relative"><img class=px src=m_z${z}.png width=${w} style="border-radius:8px">${`<svg style="position:absolute;left:10px;bottom:10px;background:#0d0f16d0;border-radius:4px" width=${w/3+14} height=26><line x1=7 x2=${w/3+7} y1=20 y2=20 stroke="#fff" stroke-width=2 />${T(w/6+7,14,'5 km','class=w text-anchor=middle')}</svg>`}</div><h3 style="margin-top:12px">${a}</h3><p>${b} province. ${k} km² robust.</p></div>`).join('')}</div><div style="margin-top:20px">${leg([[PUR,'Priority'],[GRN,'Healthy nature'],[AMB,'High need, too far'],['#3c5a50','Close, lower need'],['#5c6372','Built-up']])}</div>`},
-gradient(){const h=m?230:250,ox=42,w=W-ox-6,X=v=>ox+v/10*w,Y=v=>10+h-v/70*h,mid=r=>(r[0]+r[1])/2;
- let s=[0,20,40,60].map(v=>L(ox,Y(v),ox+w,Y(v),v>0?'stroke-opacity=".5"':'')+T(ox-8,Y(v)+4,v+'%','text-anchor=end')).join('');
- s+=`<path d="M${D.B.map(r=>X(mid(r))+' '+Y(r[4])).join('L')}L${[...D.B].reverse().map(r=>X(mid(r))+' '+Y(r[3])).join('L')}Z" fill="${PUR}" opacity=.24 /><path d="M${D.B.map(r=>X(mid(r))+' '+Y(r[2])).join('L')}" fill=none stroke="${LIL}" stroke-width=2.5 stroke-linejoin=round />`;
- [0,2,4,6,8,10].forEach(v=>s+=T(X(v),h+30,v,'text-anchor=middle'));s+=T(ox+w/2,h+52,'Distance to healthy nature (km)','text-anchor=middle');
- $.innerHTML=`<h2>Degraded land does not cluster near healthy nature</h2><p class=sub>Share of land with high need. The band is the 95% interval from 2,000 resamples of 10 km blocks.</p><svg width=${W} height=${h+58}>${s}</svg><p style="margin-top:14px">Spearman correlation: <b style="color:${INK}">0.08</b> (95% interval 0.03 to 0.13). Below 0.1, the limit set before the test, it counts as negligible.</p>`},
-species(){const rh=34,bl=[3,12,16,1,6],cl=[['WorldClim','0.61','#8f98ad'],['CHELSA','0.72',LIL]],ox=m?66:80,w=(m?W:360)-ox-10,X=v=>ox+v*w;
- const pan=cl.map(([c,mean,col])=>{let s=[0,.5,1].map(v=>`<line x1=${X(v)} x2=${X(v)} y1=0 y2=${5*rh} stroke="${v==.5?MUT:AX}" ${v==.5?'stroke-dasharray="4 4"':''}/>`+T(X(v),5*rh+20,v==.5?'0.5 chance':v,'text-anchor=middle')).join('');
-  bl.forEach((b,i)=>{const p=D.F.filter(f=>f[0]==c&&f[1]==b);s+=T(0,i*rh+21,'Area '+'ABCDE'[i]);s+=p.length?p.map(f=>`<circle cx=${X(f[2])} cy=${i*rh+17} r=5.5 fill="${col}" stroke="${BG}" stroke-width=1.5 fill-opacity=.9 />`).join(''):T(X(.03),i*rh+21,'not enough records')});
-  return `<div><h3 style="margin-bottom:12px">${c} climate: mean ${mean}</h3><svg width=${ox+w+10} height=${5*rh+26}>${s}</svg></div>`}).join('');
- $.innerHTML=`<h2>A good average hid a model that guessed in some areas</h2><p class=sub>AUC in areas the species model had never seen. Each dot is one of five repeats.</p><div class=row style="gap:${m?28:50}px">${pan}</div>`}};
-G[q.get('p')]();document.fonts.ready.then(()=>document.title=$.getBoundingClientRect().height)</script>
+hero(){const w=m?620:940,k=w/940;
+ $.innerHTML=panel('Where should nature be restored first?','','501','km² of the Valencian Community stay a priority in at least 90% of 1,024 maps.',key([['line','Distance to healthy nature, a line every 2 km']]))+
+ plot(`<div class=map style="position:absolute;left:${m?-70:-150}px;top:${m?-790:-1240}px;width:${w}px"><img src=m_rob.png width=${w}>${contours(w,1.2,.6)}${towns(k,[['Alacant',513,1491]])}</div>`,`min-height:${m?300:370}px;overflow:hidden`)},
+before(){const w=m?146:164,it=[['m_july','July: my first map','Bright land is the top class.'],['m_gap','The missing data','Blue land has no climate data.'],['m_after','The new map','Bright land is priority.']];
+ $.innerHTML=panel('The west looked urgent because its data were missing','Straight edges on a map of nature are a warning sign.','63%','of the land without climate data came out in the top class in July.',
+  list([['July, without climate data',63.3,1],['July, elsewhere',19.4],['Now, without climate data',6.1,1],['Now, elsewhere',4.9]],100)+key([[ACC,'Inside the strip without climate data']]))+
+ plot(`<div style="display:flex;justify-content:space-between;gap:${m?24:10}px;${m?'flex-direction:column':''}">${it.map(([f,a,b])=>`<div style="${m?'display:flex;gap:20px;align-items:center':`width:${w}px`}"><img src=${f}.png width=${w}><div style="${m?'':'margin-top:20px'}"><h3>${a}</h3><p style="font-size:13px;margin-top:4px">${b}</p></div></div>`).join('')}</div>`)+
+ foot([['5,773 km²','top class in July'],['2,957 km²','without climate data'],['1,174 km²','priority land now']])},
+quad(){const w=m?300:460,h=m?300:400,ox=40,oy=8,nx=20,ny=50,X=v=>ox+v/5*w,Y=v=>oy+h-v*h,cut=.612;let mx=0;D.C.forEach(r=>r.slice(0,nx).forEach(v=>mx=Math.max(mx,v)));
+ const lo=[14,16,18],hi=[238,241,243],mix=t=>`rgb(${lo.map((a,i)=>Math.round(a+(hi[i]-a)*t))})`;
+ let s='';D.C.forEach((r,j)=>r.slice(0,nx).forEach((v,i)=>{s+=`<rect x=${X(i*.25)} y=${Y((j+1)/ny)} width=${w/nx+.5} height=${h/ny+.5} fill="${mix(Math.pow(v/mx,.9)*.8)}"/>`}));
+ s+=`<rect x=${X(0)} y=${Y(1)} width=${X(1)-X(0)} height=${Y(cut)-Y(1)} fill=none stroke="${ACC}" stroke-width=3 />`+T(X(1)+12,Y(1)+18,'Priority',`class=w style="fill:${ACC}" stroke="${BG}" stroke-width=4 paint-order=stroke`);
+ [0,1,2,3,4,5].forEach(v=>s+=T(X(v),oy+h+20,v,'text-anchor=middle'));s+=T(ox+w/2,oy+h+44,'Distance to healthy nature (km)','text-anchor=middle');
+ s+=T(ox-8,oy+h,'Low','text-anchor=end')+T(ox-8,oy+12,'High','text-anchor=end')+`<text transform="translate(${ox-16} ${oy+h/2}) rotate(-90)" text-anchor=middle>Need</text>`;
+ $.innerHTML=panel('Two questions, kept apart','Each square is land that could be restored. Brighter means more of&nbsp;it.','1,174','km² answer yes to both: high need, and healthy nature within 1&nbsp;km.','<p style="margin-top:32px;font-size:13px">Land farther than 5 km is counted but not drawn.</p>')+
+ plot(`<svg width=${ox+w+6} height=${oy+h+50}>${s}</svg>`)+foot([['6,394 km²','high need, the most damaged or pressured third'],['2,837 km²','with healthy nature within 1 km'],['14,345 km²','that could be restored']])},
+map(){const w=m?342:400,k=w/940;
+ $.innerHTML=panel('Start with the edges','Priority land follows the borders of nature in good shape. That is by design: the map looks for damaged land with a healthy neighbour.','1,174','km² of priority land',
+  key([[ACC,'Priority'],[HEALTHY,'Healthy nature'],[LAND,'Other land'],[BUILT,'Built-up'],['line','Distance to healthy nature, a line every 2 km']]))+
+ plot(`<div class=map style="width:${w}px"><img src=m_now.png width=${w}>${contours(w,1.3)}${towns(k,C)}${scale(k,50,w-50000/PX*k,w*1800/940-(m?4:30))}</div>`)+
+ foot([['8%','of the land that could be restored'],['26%','of it is inside Natura 2000'],['100 m','map cells']])},
+robust(){const w=m?320:350,n=24,lo=400,hi=2600,bn=Array(n).fill(0);D.A.forEach(v=>bn[Math.min(n-1,Math.max(0,Math.floor((v-lo)/(hi-lo)*n)))]++);const cw=m?342:512,ch=100,X=v=>(v-lo)/(hi-lo)*cw,mx=Math.max(...bn);
+ const hist=`<svg width=${cw} height=${ch+50}>${bn.map((v,i)=>`<rect x=${i*cw/n+1} y=${22+ch-v/mx*ch} width=${cw/n-2} height=${v/mx*ch} fill="${HEALTHY}"/>`).join('')}${L(0,22+ch,cw,22+ch)}<line x1=${X(1174)} x2=${X(1174)} y1=16 y2=${22+ch} stroke="${INK}" stroke-width=2 />${T(X(1174),10,'This map: 1,174','class=w text-anchor=middle')}${[500,1000,1500,2000,2500].map(v=>T(X(v),ch+42,km(v),'text-anchor=middle')).join('')}</svg>`;
+ const nm={'distance':'Distance','high-need share':'Need cut-off','degradation weight':'Weights','patch size':'Patch size'},s=[...D.S].sort((a,b)=>b[1]-a[1]);
+ $.innerHTML=panel('What stays when the rules change','I changed the weights, the need cut-off, the distance and the patch size, all at the same time.','501','km² stay a priority in at least 90% of 1,024 maps.',
+  key([[ACC,'90% of the maps or more'],[MARK,'70 to 89%'],['#626a71','40 to 69%'],['#363c42','10 to 39%'],[LAND,'Less than 10%']])+`<h3 style="margin-top:32px">What moves the total most</h3><div style="margin-top:-16px">${list(s.map(([k,v])=>[nm[k],v*100]),100)}</div><p style="font-size:13px;margin-top:12px">Total Sobol index.</p>`)+
+ plot(`<div class=map style="width:${w}px"><img src=m_rob.png width=${w}></div><h3 style="margin:32px 0 16px">Priority land in each of the 1,024 maps (km²)</h3>${hist}`)+
+ foot([['43%','of the priority land holds. Visit it first.'],[m?'639 to 2,145':'639 to 2,145','km² in 95% of the maps']])},
+zooms(){const w=m?342:254,Z=[[1,'Petrer, Castalla and Sax','Alacant'],[2,'Alpuente and Titaguas','València'],[3,'Orihuela and Pilar de la Horadada','Alacant']],sum=D.Z.reduce((a,z)=>a+z[1],0);$.className='wide';
+ $.innerHTML=panel('Three places to look first','The 15 km squares with the most robust priority land, at least 40 km apart.',Math.round(sum),'km² of robust priority land in the three')+
+ plot(`<div style="display:flex;gap:${m?24:16}px;${m?'flex-direction:column':''}">${Z.map(([z,a,b])=>`<div style="width:${w}px"><div class=map style="width:${w}px;margin:0"><img class=px src=m_z${z}.png width=${w}><svg><rect x=8 y=${w-34} width=${w/3+16} height=26 fill="${BG}"/><line x1=16 x2=${w/3+16} y1=${w-14} y2=${w-14} stroke="${INK}" stroke-width=2 />${T(w/6+16,w-20,'5 km','class=w text-anchor=middle')}</svg></div><h3 style="margin-top:12px">${a}</h3><p style="font-size:13px">${b} province. ${Math.round(D.Z[z-1][1])} km² robust.</p></div>`).join('')}</div>${key([[ACC,'Priority'],[HEALTHY,'Healthy nature'],[MARK,'High need, too far'],[NEAR,'Close, lower need'],[LAND,'Built-up, or neither']],'row')}`)},
+gradient(){const cw=m?342:512,h=m?230:290,ox=40,w=cw-ox-6,X=v=>ox+v/10*w,Y=v=>10+h-v/70*h,mid=r=>(r[0]+r[1])/2;
+ let s=[0,20,40,60].map(v=>L(ox,Y(v),ox+w,Y(v))+T(ox-8,Y(v)+4,v+'%','text-anchor=end')).join('');
+ s+=`<path d="M${D.B.map(r=>X(mid(r))+' '+Y(r[4])).join('L')}L${[...D.B].reverse().map(r=>X(mid(r))+' '+Y(r[3])).join('L')}Z" fill="${BAND}"/><path d="M${D.B.map(r=>X(mid(r))+' '+Y(r[2])).join('L')}" fill=none stroke="${ACC}" stroke-width=3 stroke-linejoin=round />`;
+ [0,2,4,6,8,10].forEach(v=>s+=T(X(v),h+32,v,'text-anchor=middle'));s+=T(ox+w/2,h+56,'Distance to healthy nature (km)','text-anchor=middle');
+ $.innerHTML=panel('Damaged land does not cluster near healthy nature','','0.08','is the Spearman correlation between need and distance.','<p style="margin-top:12px;font-size:13px">95% interval: 0.03 to 0.13. Below 0.1, the limit set before the test, it counts as negligible.</p>')+
+ plot(`<h3 style="margin-bottom:4px">Share of land with high need</h3><p style="font-size:13px;margin-bottom:20px">The band is the 95% interval, from 2,000 resamples of 10 km blocks.</p><svg width=${cw} height=${h+62}>${s}</svg>`)+
+ foot([['44%','in the first 500 m'],['39%','between 500 m and 1 km'],['55%','between 9.5 and 10 km']])},
+species(){const rh=30,bl=[3,12,16,1,6],cl=[['WorldClim','0.61'],['CHELSA','0.72']],ox=56,cw=m?342:512,w=cw-ox-10,X=v=>ox+v*w;
+ const pan=cl.map(([c,mean],n)=>{let s=[0,.5,1].map(v=>`<line x1=${X(v)} x2=${X(v)} y1=0 y2=${5*rh} stroke="${v==.5?MARK:GRID}" ${v==.5?'stroke-dasharray="4 4"':''}/>`+T(X(v),5*rh+20,v==.5?'0.5 is chance':v,'text-anchor=middle')).join('');
+  bl.forEach((b,i)=>{const p=D.F.filter(f=>f[0]==c&&f[1]==b),e=i==4;s+=T(0,i*rh+20,'Area '+'ABCDE'[i],e?'class=w':'');s+=p.length?p.map(f=>`<circle cx=${X(f[2])} cy=${i*rh+15} r=5.5 fill="${e?ACC:MARK}" stroke="${BG}" stroke-width=1.5 />`).join(''):T(X(.03),i*rh+20,'not enough records')});
+  return `<h3 style="margin:${n?28:0}px 0 12px">${c} climate: mean ${mean}</h3><svg width=${cw} height=${5*rh+26}>${s}</svg>`}).join('');
+ $.innerHTML=panel('A good average hid a model that guessed in some areas','','0.02','is the lowest score in an area the model had never seen. The best is&nbsp;1.','<p style="margin-top:32px;font-size:13px">Each dot is one of five repeats. The score is the AUC: 1 is perfect, 0.5 is chance. Area E, in blue, is mostly worse than chance.</p>')+plot(pan)+
+ foot([['22','usable records'],['0.61','mean score with WorldClim'],['0.72','mean score with CHELSA']])}};
+G[q.get('p')]()</script>

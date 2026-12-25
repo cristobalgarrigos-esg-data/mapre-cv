@@ -4,7 +4,7 @@ import {chromium} from 'playwright-core';
 import {pathToFileURL} from 'url';
 import {mkdirSync} from 'fs';
 const page = pathToFileURL(process.cwd() + '/figs.html').href;
-const names = ['hero','before','quad','map','robust','zooms','gradient','species'];
+const names = process.env.ONLY ? process.env.ONLY.split(',') : ['hero','before','quad','map','robust','zooms','gradient','species'];
 mkdirSync('out', {recursive: true});
 const browser = await chromium.launch(process.env.CHROME ? {executablePath: process.env.CHROME} : {channel: 'chrome'});
 for (const mobile of [false, true]) {

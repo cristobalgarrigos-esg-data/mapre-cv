@@ -68,7 +68,7 @@ Municipality names in the zoom figure come from the boundaries of the Instituto 
 
 - **Code:** [MIT](../LICENSE). You can use and change it if you keep the copyright notice.
 - **Data and maps:** not covered by the MIT licence. Each source in the table keeps its own terms. The maps use roads and the boundary from OpenStreetMap, © OpenStreetMap contributors, under the [ODbL](https://www.openstreetmap.org/copyright), so credit them if you reuse the maps.
-- **Typeface:** the figures use [Inter](https://github.com/rsms/inter), under the [SIL Open Font License 1.1](../figures/story/source/OFL.txt).
+- **Typefaces:** the figures use [Manrope](https://github.com/googlefonts/manrope) and [Michroma](https://github.com/googlefonts/Michroma-font), under the [SIL Open Font License 1.1](../figures/story/source/OFL.txt).
 
 ## Checking the July version
 
