@@ -1,0 +1,46 @@
+{
+ "cells": 399422,
+ "spearman": 0.07970180802067774,
+ "moran_need": 0.6483334264460295,
+ "moran_distance": 0.9456213491829425,
+ "effective_size": {
+  "15": 544,
+  "20": 518,
+  "30": 564,
+  "40": 646,
+  "60": 758
+ },
+ "interval_if_independent": [
+  0.0766005305513095,
+  0.08280308549004597
+ ],
+ "interval_effective": [
+  -0.0028983027520870785,
+  0.16230191879344255
+ ],
+ "regression": {
+  "squared_coefficients": {
+   "degradation_weight": 0.01,
+   "high_need_share": 0.157,
+   "distance_km": 0.809,
+   "patch_ha": 0.008
+  },
+  "r2": 0.9843552591422747
+ },
+ "species": {
+  "CHELSA": {
+   "areas": 5,
+   "mean": 0.71996,
+   "se": 0.10404397916265985,
+   "low": 0.4310876033285319,
+   "high": 1.0
+  },
+  "WorldClim": {
+   "areas": 4,
+   "mean": 0.60835,
+   "se": 0.16147460842704237,
+   "low": 0.09446572901422556,
+   "high": 1.0
+  }
+ }
+}

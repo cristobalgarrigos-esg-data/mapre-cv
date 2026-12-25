@@ -8,7 +8,7 @@
 |---|---|
 | [`notebooks/`](../notebooks) | Start here: the main results, redrawn with short code |
 | [`scripts/`](../scripts) | The analysis, numbered in the order it runs. `common.py` holds what they share, and `checks/` tests the July index and the new one |
-| [`results/`](../results) | Summary figures and tables. `deeper/` has parts A to F of the [plan](METHODS.md), `maps/` has the maps as images, and `v1_as_first_written/` keeps the result before the rule that was changed |
+| [`results/`](../results) | Summary figures and tables. `deeper/` has parts A to F of the [plan](METHODS.md), `statistics/` has the checks of script 06, `maps/` has the maps as images, and `v1_as_first_written/` keeps the result before the rule that was changed |
 | [`figures/story/`](../figures/story) | The figures of the README, with the code that draws them in `source/` |
 | [`docs/`](.) | The method and this page |
 
@@ -35,6 +35,7 @@ You can also [read the notebook on GitHub](../notebooks/01_explore_the_results.i
 | 3 | `.venv\Scripts\python scripts\03_export_maps.py` | The maps in `results/maps/` |
 | 4 | `.venv\Scripts\python scripts\04_crop_climate.py` | Species model only: crops the CHELSA climate files |
 | 5 | `.venv\Scripts\python scripts\05_species_model_check.py <layers> <species records>` | Species model only: tests it in areas it has not seen |
+| 6 | `.venv\Scripts\python scripts\06_statistics.py` | Autocorrelation, effective sample size, block sizes and the interval of the species model. Needs only `results/` |
 
 To draw the README figures again, you also need Node.js and Chrome:
 

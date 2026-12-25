@@ -68,5 +68,10 @@ data = dict(
     S=table("A_sobol")[["choice", "total"]].values.tolist(),  # what moves the total
     Z=table("D_zones")[["zone", "robust_km2"]].values.tolist(),  # the three squares
     L=lines,
+    M=pd.read_csv(RES / "deeper/A_maps.csv")[["distance_km", "priority_km2"]].values.tolist(),  # distance and area of each map
+    O=pd.read_csv(RES / "deeper/A_sobol.csv").iloc[:, :].values.tolist(),  # both Sobol indices with intervals
+    R=pd.read_csv(RES / "statistics/correlogram.csv")[["to_km", "need", "distance"]].values.tolist(),  # autocorrelation
+    K=pd.read_csv(RES / "statistics/block_size.csv").query("measure == 'spearman'")[["block_km", "low", "high"]].values.tolist(),
+    X=json.loads((RES / "statistics/statistics.json").read_text()),
 )
 (HERE / "data.js").write_text("const D=" + json.dumps(data) + ";\n", encoding="utf-8")

@@ -90,3 +90,12 @@ Two independent samples of 512 settings (Sobol sequence) give 1,024 maps. For ea
 ## What was not done
 
 Totals by municipality (part D) were not calculated. Everything else was run as planned. Results are in `results/deeper/`.
+
+# Statistical checks added later
+
+Written on 26 December 2026, after seeing all the results above. These checks were not in the plan. They use the reduced maps in `results/maps/`, and `scripts/06_statistics.py` runs them.
+
+- **Effective sample size** of the correlation between need and distance (Clifford, Richardson and Hemon, 1989), with autocorrelation added up to 30 km: 564. With other limits, from 15 to 60 km, it goes from 518 to 758.
+- **Block size** of the bootstrap, from 2 to 40 km. The ratio between the priority area and the area expected by chance (part C) leaves out 1 with the planned 10 km blocks, and includes it from 20 km. So the difference is not claimed any more.
+- **Species model**: a t interval over areas, instead of over scores.
+- **Sobol indices**: compared with the squared coefficients of a linear regression.

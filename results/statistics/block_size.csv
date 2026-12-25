@@ -1,0 +1,13 @@
+measure,block_km,blocks,estimate,low,high
+observed_over_expected,2,5295,0.9287,0.9007,0.957
+observed_over_expected,5,1033,0.9287,0.8834,0.9758
+observed_over_expected,10,300,0.9287,0.8631,0.9932
+observed_over_expected,20,92,0.9287,0.8504,1.0158
+observed_over_expected,30,49,0.9287,0.8463,1.0196
+observed_over_expected,40,32,0.9287,0.8452,1.0317
+spearman,2,5097,0.0797,0.0609,0.0987
+spearman,5,1013,0.0797,0.0446,0.115
+spearman,10,295,0.0797,0.0279,0.1302
+spearman,20,90,0.0797,0.0144,0.143
+spearman,30,48,0.0797,0.0079,0.1454
+spearman,40,30,0.0797,0.0081,0.1436
