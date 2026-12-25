@@ -187,7 +187,7 @@ To test the model where it had seen nothing, whole areas are left out of the tra
 
 ### Check these numbers
 
-`python scripts/06_statistics.py` repeats parts 3 and 4 and the regression in about 15 seconds, only with files from this repository. It uses the reduced maps, with 183 m cells. With 10 km blocks it gives the same intervals as the full 100 m map. The Sobol indices come from [script 02](scripts/02_robustness_and_distance.py), which needs the original layers.
+`python scripts/06_statistics.py` repeats parts 3 and 4 and the regression in one or two minutes, only with files from this repository. It uses the reduced maps, with 183 m cells. With 10 km blocks its intervals are within 0.01 of those of the full 100 m map, which are the ones quoted in section 5. The Sobol indices come from [script 02](scripts/02_robustness_and_distance.py), which needs the original layers.
 
 ## Before you use it
 
